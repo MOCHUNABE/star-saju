@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>스타지오 - 스타사주</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 탭바 네비게이션 -->
+    <nav class="tab-bar">
+        <div class="tab-item" data-tab="home">
+            <div class="tab-icon">🏠</div>
+            <span>홈</span>
+        </div>
+        <div class="tab-item" data-tab="horoscope">
+            <div class="tab-icon">⭐</div>
+            <span>운세</span>
+        </div>
+        <div class="tab-item active" data-tab="star-saju">
+            <div class="tab-icon">🌟</div>
+            <span>스타사주</span>
+        </div>
+        <div class="tab-item" data-tab="community">
+            <div class="tab-icon">👥</div>
+            <span>커뮤니티</span>
+        </div>
+        <div class="tab-item" data-tab="profile">
+            <div class="tab-icon">👤</div>
+            <span>프로필</span>
+        </div>
+    </nav>
+
+    <!-- 메인 컨테이너 -->
+    <main class="main-container">
+        <!-- 스타사주 랜딩 페이지 -->
+        <div id="star-saju-page" class="page active">
+            <!-- 헤더 -->
+            <header class="header">
+                <h1 class="logo">✨ 스타사주</h1>
+                <p class="subtitle">최애와의 운명적 만남을 확인해보세요</p>
+            </header>
+
+            <!-- 섹션 1: 오늘의 덕질 운세 -->
+            <section class="section">
+                <div class="section-header">
+                    <h2>🎯 오늘의 덕질 운세</h2>
+                </div>
+                <div class="fortune-card">
+                    <div class="fortune-score" id="fortune-display">
+                        <div class="score-circle">
+                            <span class="score-text" id="score-text">?</span>
+                            <span class="score-label">점</span>
+                        </div>
+                        <p class="fortune-message" id="fortune-message">생년월일시를 입력해주세요</p>
+                    </div>
+                    <div class="action-buttons" id="action-buttons" style="display: none;">
+                        <!-- 조건부 CTA 버튼들이 동적으로 생성됩니다 -->
+                    </div>
+                    <button class="primary-button" onclick="openBirthInput()">운세 보기</button>
+                </div>
+            </section>
+
+            <!-- 섹션 2: 아이돌 운세 투표 -->
+            <section class="section">
+                <div class="section-header">
+                    <h2>🗳️ 아이돌 운세 투표</h2>
+                    <div class="vote-power" id="vote-power">투표권: 1표</div>
+                </div>
+                <div class="vote-card">
+                    <div class="vote-theme" id="vote-theme">이번 주 테마: 타고난 매력의 소유자</div>
+                    <div class="vote-question" id="vote-question">
+                        가만히 있어도 주변에 사람이 모여든다! 타고난 매력으로 주변을 좋은 인연으로 가득 채울 '인간 자석' 아이돌은?
+                    </div>
+                    <div class="vote-candidates" id="vote-candidates">
+                        <!-- 동적으로 생성 -->
+                    </div>
+                    <button class="primary-button" onclick="openVoteModal()">투표 참여하기</button>
+                </div>
+            </section>
+
+            <!-- 섹션 3: 실시간 아이돌 랭킹 -->
+            <section class="section">
+                <div class="section-header">
+                    <h2>🔥 실시간 아이돌 랭킹</h2>
+                </div>
+                <div class="ranking-tabs">
+                    <button class="ranking-tab active" onclick="switchRanking('hot')">주간 HOT</button>
+                    <button class="ranking-tab" onclick="switchRanking('rookie')">이달의 루키</button>
+                </div>
+                <div class="ranking-list" id="ranking-list">
+                    <!-- 동적으로 생성 -->
+                </div>
+            </section>
+
+            <!-- 섹션 4: 아이돌 사주 검색 및 궁합 보기 -->
+            <section class="section">
+                <div class="section-header">
+                    <h2>💕 아이돌 사주 & 궁합</h2>
+                </div>
+                <div class="search-card">
+                    <div class="search-box">
+                        <input type="text" id="idol-search" placeholder="아이돌 이름 검색..." onkeyup="searchIdol()">
+                        <button onclick="showIdolList()">🔍</button>
+                    </div>
+                    <div class="selected-idol" id="selected-idol" style="display: none;">
+                        <!-- 선택된 아이돌 정보 -->
+                    </div>
+                    <div class="compatibility-preview" id="compatibility-preview" style="display: none;">
+                        <!-- 궁합 미리보기 -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- 섹션 5: 컴백 성공 운세 -->
+            <section class="section">
+                <div class="section-header">
+                    <h2>🚀 컴백 성공 운세</h2>
+                </div>
+                <div class="comeback-list" id="comeback-list">
+                    <!-- 동적으로 생성 -->
+                </div>
+            </section>
+
+            <!-- 섹션 6: 티켓팅 부적 -->
+            <section class="section">
+                <div class="section-header">
+                    <h2>🎫 티켓팅 부적</h2>
+                </div>
+                <div class="amulet-card">
+                    <div class="amulet-preview">
+                        <div class="amulet-icon">🧧</div>
+                        <p>성공적인 티켓팅을 위한<br>맞춤 부적을 만들어보세요</p>
+                    </div>
+                    <button class="primary-button" onclick="openTicketAmulet()">부적 만들기</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- 생년월일시 입력 모달 -->
+    <div id="birth-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>생년월일시 입력</h3>
+                <button class="close-button" onclick="closeBirthModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="birth-form">
+                    <div class="input-group">
+                        <label>생년월일</label>
+                        <input type="date" id="birth-date" required>
+                    </div>
+                    <div class="input-group">
+                        <label>출생시간</label>
+                        <div class="time-inputs">
+                            <select id="birth-hour" required></select>
+                            <select id="birth-minute" required></select>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>성별</label>
+                        <div class="gender-options">
+                            <label><input type="radio" name="gender" value="male" required> 남성</label>
+                            <label><input type="radio" name="gender" value="female" required> 여성</label>
+                        </div>
+                    </div>
+                    <button type="submit" class="primary-button">확인</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 투표 모달 -->
+    <div id="vote-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>아이돌 운세 투표</h3>
+                <button class="close-button" onclick="closeVoteModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="vote-question-full" id="vote-question-full"></div>
+                <div class="vote-candidates-modal" id="vote-candidates-modal">
+                    <!-- 동적으로 생성 -->
+                </div>
+                <div class="vote-power-info">
+                    <span id="current-vote-power">사용 가능한 투표권: 1표</span>
+                </div>
+                <button id="vote-submit" class="primary-button" onclick="submitVote()" disabled>투표하기</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 아이돌 상세 모달 -->
+    <div id="idol-detail-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="idol-detail-title">아이돌 사주</h3>
+                <button class="close-button" onclick="closeIdolDetailModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="idol-detail-content">
+                    <!-- 동적으로 생성 -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 티켓팅 부적 모달 -->
+    <div id="ticket-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>티켓팅 부적 만들기</h3>
+                <button class="close-button" onclick="closeTicketModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="ticket-form">
+                    <div class="input-group">
+                        <label>공연명</label>
+                        <input type="text" id="concert-name" placeholder="예: 아이유 콘서트" required>
+                    </div>
+                    <div class="input-group">
+                        <label>공연 날짜</label>
+                        <input type="date" id="concert-date" required>
+                    </div>
+                    <div class="input-group">
+                        <label>티켓팅 시간</label>
+                        <input type="time" id="ticketing-time" required>
+                    </div>
+                    <button type="submit" class="primary-button">부적 생성</button>
+                </form>
+                <div id="amulet-result" style="display: none;">
+                    <!-- 부적 결과 -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 로딩 스피너 -->
+    <div id="loading" class="loading" style="display: none;">
+        <div class="spinner">⭐</div>
+        <p>계산 중입니다...</p>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
